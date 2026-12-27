@@ -39,19 +39,18 @@ Alle Endpunkte unter `/api` außer Login und Registrierung brauchen eine Anmeldu
 | POST | `/api/budgets/copy-previous?month=YYYY-MM` | Budgets aus dem Vormonat übernehmen |
 | GET | `/api/dashboard?month=YYYY-MM` | Monatsübersicht fürs Dashboard |
 
-## Fortschritt
+## Aufbau
 
-Stand: 2026-11-05
+```
+src/main/java/de/finanzmanager/   Backend (Java), ein Paket pro Bereich
+src/main/resources/static/        Frontend (HTML, css/, js/)
+src/main/resources/db/migration/  Datenbankschema (Flyway)
+src/test/                         Tests
+docs/                             Architektur, Plan, Arbeitsweise
+archiv/                           Sicherungen und Altes
+.claude/agents/                   Prüf-Agenten (Optik, Funktion, Tempo, Sicherheit, Clean Code)
+```
 
-- [x] Stack-Empfehlung und MVP-Plan (`docs/plan.md`)
-- [x] Ordnerstruktur und CLAUDE.md angelegt
-- [x] GitHub-Repo angelegt und verbunden
-- [x] MVP in Next.js + Supabase gebaut (Login, Kategorien, Transaktionen, Budgets, Dashboard, Landingpage)
-- [x] Umstellung auf Java: Spring-Boot-Backend mit REST-API, eigenem Login (Spring Security) und Flyway-Schema
-- [x] Frontend in HTML/CSS/JS nachgebaut (alle Seiten wie vorher)
-- [x] Tests (JUnit + MockMvc), lokal mit PostgreSQL 16 durchgeklickt
-- [x] Navigation nach dem Login: Logo führt zur Startseite, Startseite zeigt angemeldet „Zum Dashboard“, Login/Registrieren leiten Angemeldete zum Dashboard weiter
-- [x] Lokal mit Docker starten (Docker Desktop + WSL2 unter Windows eingerichtet, App läuft auf http://localhost:8080)
-- [x] Symbole in der Navigation (📊 Dashboard, 💸 Transaktionen, 🎯 Budgets, 🏷️ Kategorien, 🏠 Startseite, 🚪 Abmelden)
-- [x] Navigation aufgeräumt: Login/Registrieren nur noch ein Link „🏠 Zur Startseite“, Startseite bietet Angemeldeten „🚪 Abmelden“
-- [ ] Deployment (z. B. Render oder Railway, Datenbank z. B. Supabase-Postgres)
+## Stand
+
+Was läuft und was offen ist: [STAND.md](STAND.md). Was wann gemacht wurde: [verlauf.md](verlauf.md). Entscheide: [ENTSCHEIDE.md](ENTSCHEIDE.md).
