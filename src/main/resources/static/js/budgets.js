@@ -62,7 +62,7 @@ function budgetRow(row) {
   const form = h(
     "form",
     {
-      style: "display: flex; align-items: center; gap: 8px",
+      class: "budget-form",
       onsubmit: async (event) => {
         event.preventDefault();
         showError(error, null);
