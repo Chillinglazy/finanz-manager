@@ -86,7 +86,7 @@ function transactionItem(t) {
   const income = t.kind === "INCOME";
   return h(
     "li",
-    { class: "list-item" },
+    { class: "list-item transaction" },
     h(
       "div",
       { class: "stack", style: "gap: 0; min-width: 0" },

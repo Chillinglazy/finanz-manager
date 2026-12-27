@@ -14,6 +14,7 @@
   --income-bg: #ecfdf5;
   --expense-bg: #fef2f2;
   --danger: #dc2626;
+  --danger-text: #dc2626;
   --warn: #f59e0b;
   --track: #e5e5e5;
   --alert-bg: #fef2f2;
@@ -34,6 +35,8 @@
     --surface-2: #171717;
     --card: #141414;
     --accent-text: #34d399;
+    /* Rot als Schrift war auf Schwarz kaum lesbar (27.12.2026, Optik-Prüfer). */
+    --danger-text: #f87171;
     --income-bg: #022c22;
     --expense-bg: #450a0a;
     --track: #262626;
@@ -52,6 +55,8 @@ body {
   color: var(--fg);
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   line-height: 1.5;
+  /* Lange Wörter ohne Leerzeichen schoben die Seite über den Rand (27.12.2026, Optik-Prüfer). */
+  overflow-wrap: break-word;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -65,10 +70,11 @@ a { color: inherit; }
 .page.narrow { max-width: 24rem; justify-content: center; }
 .stack { display: flex; flex-direction: column; gap: 12px; }
 .row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.row > * { min-width: 0; }
 .muted { color: var(--muted); font-size: 0.875rem; }
 .small { font-size: 0.875rem; }
 .num { font-variant-numeric: tabular-nums; }
-.error { color: var(--danger); font-size: 0.875rem; }
+.error { color: var(--danger-text); font-size: 0.875rem; }
 .success { color: var(--accent-text); font-size: 0.875rem; }
 .link { color: var(--accent-text); text-decoration: underline; font-size: 0.875rem; }
 .hidden { display: none !important; }
@@ -80,9 +86,14 @@ a { color: inherit; }
 .app-header nav a:hover, .app-header nav a.active { color: var(--accent-text); }
 .app-header nav a.active { text-decoration: underline; text-underline-offset: 4px; }
 .header-actions { display: flex; align-items: center; gap: 16px; font-size: 0.875rem; white-space: nowrap; }
-.header-actions a, .app-header nav a, .app-header .btn-text, .header-actions .btn-text { display: inline-flex; align-items: center; gap: 6px; }
+/* Kein inline-flex an diesen Links: sonst wird das Symbol mit unterstrichen (27.12.2026, Optik-Prüfer). */
 a .icon, button .icon { display: inline-block; margin-right: 6px; text-decoration: none; }
-.app-header nav a .icon, .app-header .btn-text .icon, .header-actions .icon { margin-right: 0; }
+/* Schmal: Abmelden neben dem Logo statt allein in einer eigenen Zeile (27.12.2026, Optik-Prüfer). */
+@media (max-width: 719px) {
+  .app-header nav { order: 1; flex-basis: 100%; gap: 8px 16px; }
+}
+/* Textlinks waren nur 21px hoch und schwer zu treffen; der negative Rand hält das Layout gleich (27.12.2026, Optik-Prüfer). */
+.btn-text, .app-header nav a, .header-actions a, .row > .link { display: inline-block; padding-block: 4px; margin-block: -4px; white-space: nowrap; }
 
 /* Formulare und Buttons */
 label { display: flex; flex-direction: column; gap: 4px; font-size: 0.875rem; }
@@ -95,15 +106,16 @@ select.input option { background: var(--bg); }
 .btn-primary:hover { background: var(--accent-hover); }
 .btn-large { padding: 12px 20px; font-size: 1rem; }
 .btn:disabled { opacity: 0.6; cursor: default; }
-.btn-text { font: inherit; font-size: 0.875rem; background: none; border: none; padding: 0; cursor: pointer; color: inherit; opacity: 0.75; }
+.btn-text { font: inherit; font-size: 0.875rem; background: none; border: none; padding-inline: 0; cursor: pointer; color: inherit; opacity: 0.75; }
 .btn-text:hover { opacity: 1; }
-.btn-text.danger { color: var(--danger); }
+.btn-text.danger { color: var(--danger-text); opacity: 1; }
 .btn-text.accent { color: var(--accent-text); font-weight: 500; opacity: 1; }
 
 .card { border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; }
-.form-grid { display: grid; gap: 12px; grid-template-columns: 1fr; }
+/* minmax(0, …): sonst macht eine lange Kategorie das Formular breiter als das Handy (27.12.2026, Optik-Prüfer). */
+.form-grid { display: grid; gap: 12px; grid-template-columns: minmax(0, 1fr); }
 .form-grid .full { grid-column: 1 / -1; }
-@media (min-width: 640px) { .form-grid { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 640px) { .form-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
 .toggle { display: flex; gap: 8px; border: 0; padding: 0; margin: 0; }
 .toggle label { flex-direction: row; cursor: pointer; border: 1px solid var(--border-strong); border-radius: 6px; padding: 6px 12px; }
@@ -121,6 +133,16 @@ select.input option { background: var(--bg); }
 .tile dt { font-size: 0.875rem; color: var(--muted); }
 .tile dd { margin: 0; font-size: 1.2rem; font-weight: 600; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
 
+/* Schmal: eine Kachel pro Zeile (Name links, Betrag rechts), sonst bricht der Betrag mitten in der Zahl um (27.12.2026, Optik-Prüfer). */
+@media (max-width: 639px) {
+  .tiles.three { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .tiles.three .tile { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 12px; }
+}
+@media (max-width: 379px) {
+  .tiles { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .tile { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 12px; }
+}
+
 .alert { border: 1px solid var(--alert-border); background: var(--alert-bg); color: var(--alert-fg); border-radius: var(--radius); padding: 12px; font-size: 0.875rem; }
 
 /* Listen */
@@ -128,6 +150,11 @@ select.input option { background: var(--bg); }
 .list > li { border-bottom: 1px solid var(--border); padding: 12px 0; }
 .list > li:last-child { border-bottom: none; }
 .list-item { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.list-item > :first-child { min-width: 0; }
+/* Buchung: Betrag und Löschen rutschen rechts unter den Text, wenn daneben kein Platz ist (27.12.2026, Optik-Prüfer). */
+.transaction { flex-wrap: wrap; }
+.transaction > :first-child { flex: 1 1 8rem; }
+.transaction > :last-child { margin-left: auto; }
 .amount { font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .amount.income { color: var(--accent-text); }
 
@@ -137,20 +164,25 @@ select.input option { background: var(--bg); }
 .bar > div.warn { background: var(--warn); }
 .bar > div.over { background: var(--danger); }
 .bar-caption { display: flex; justify-content: space-between; gap: 8px; font-size: 0.75rem; color: var(--muted); margin-top: 4px; }
-.bar-caption .over { color: var(--danger); font-weight: 600; }
+.bar-caption .over { color: var(--danger-text); font-weight: 600; }
 
-.spending { display: grid; grid-template-columns: minmax(0, 8rem) 1fr 6rem; align-items: center; gap: 12px; font-size: 0.875rem; }
-.spending .name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* Lange Namen umbrechen statt abschneiden, Platz für grosse Beträge; schmal steht der Balken darunter (27.12.2026, Optik-Prüfer). */
+.spending { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 4px 12px; font-size: 0.875rem; }
+.spending .name { min-width: 0; }
 .spending .bar { height: 12px; }
-.spending .num { text-align: right; }
+.spending .num { text-align: right; white-space: nowrap; }
+@media (max-width: 639px) { .spending { padding-bottom: 6px; } .spending .bar { order: 1; grid-column: 1 / -1; } }
+@media (min-width: 640px) { .spending { grid-template-columns: 10rem minmax(0, 1fr) 9rem; } }
 
 .month-switcher { display: flex; align-items: center; gap: 8px; font-size: 0.875rem; }
 .month-switcher a { text-decoration: none; border: 1px solid var(--border-strong); border-radius: 6px; padding: 2px 10px; }
 .month-switcher span { min-width: 9rem; text-align: center; font-weight: 500; }
 
-.columns { display: grid; gap: 32px; grid-template-columns: 1fr; }
-@media (min-width: 640px) { .columns { grid-template-columns: 1fr 1fr; } }
+.columns { display: grid; gap: 32px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 640px) { .columns { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
+/* Auch umgebrochen rechts, damit alle Felder untereinander stehen (27.12.2026, Optik-Prüfer). */
+.budget-form { display: flex; align-items: center; gap: 8px; margin-left: auto; }
 .budget-input { width: 8rem; text-align: right; }
 
 /* Landingpage */
