@@ -18,7 +18,7 @@ Technik: Java 21 + Spring Boot 4, PostgreSQL + Flyway, Frontend in reinem HTML/C
 - `./mvnw test` – Tests (ohne Docker, mit H2) · `./mvnw package` – Tests + JAR in `target/`
 - Schema ändern: neue Datei `src/main/resources/db/migration/V<n>__<name>.sql`, läuft beim Start automatisch
 - Grosse Prüfung: `/alles-pruefen` (alle Agenten gleichzeitig, reparieren, zusammenführen, testen). Mit Schwerpunkt z. B. `/alles-pruefen tempo`.
-- Agent `optik-pruefer` – bei sichtbaren Änderungen: klickt alles an, findet und repariert optische Fehler
+- Agent `optik-pruefer` – bei sichtbaren Änderungen: klickt alles an, findet und repariert optische Fehler (Befehle: `docs/optik-pruefer.md`)
 - Agent `funktions-pruefer` – bei neuen Abläufen: spielt wie ein Mensch mit Fehlern, findet Sackgassen
 - Agent `tempo-pruefer` – bei „langsam“ und vor Veröffentlichungen: misst vorher/nachher
 - Agent `sicherheits-pruefer` – vor Veröffentlichungen: greift nur lokal an und sichert Lücken ab

@@ -47,6 +47,7 @@ src/main/resources/static/        Frontend (HTML, css/, js/)
 src/main/resources/db/migration/  Datenbankschema (Flyway)
 src/test/                         Tests
 docs/                             Architektur, Plan, Arbeitsweise
+tools/                            Prüf-Werkzeuge (Optik)
 archiv/                           Sicherungen und Altes
 .claude/agents/                   Prüf-Agenten (Optik, Funktion, Tempo, Sicherheit, Clean Code)
 ```

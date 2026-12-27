@@ -1,6 +1,12 @@
 # Finanz-Tracking – Verlauf
 Neuestes oben.
 
+## Nachtrag 27.12.2026 14:51 – Erster Optik-Lauf
+- 378 Bildschirme (27 Ansichten, 7 Grössen, hell und dunkel) und 122 Klicks geprüft, mit H2 statt PostgreSQL und nur in Chrome.
+- 10 Fehler repariert: Seiten breiter als das Handy, Beträge mitten in der Zahl umgebrochen, abgeschnittene Namen, schwaches Rot, kleine Trefferflächen (d034792).
+- Neues Werkzeug `tools/optik-pruefer.py`, Anleitung in `docs/optik-pruefer.md`.
+- Build und 9 Tests grün.
+
 ## Nachtrag 27.12.2026 14:34 – Projekt geordnet
 - Ziel: Jede neue Sitzung weiss sofort, wo das Projekt steht.
 - Neu: STAND.md, ENTSCHEIDE.md, verlauf.md, AGENTS.md, archiv/, docs/projekt-konzept.md, fünf Agenten in .claude/agents/.
