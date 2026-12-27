@@ -21,3 +21,11 @@ application-local.properties
 
 # persönliche Notizen
 DevDocs.md
+
+# Schlüssel und lokale Claude-Dateien
+*.key
+*.jks
+*.keystore
+secrets*
+.claude/settings.local.json
+.claude/worktrees/
