@@ -4,7 +4,7 @@ Stand: 27.12.2026 14:51
 ## Jetzt
 - Version 0.1.0: MVP fertig (Login, Kategorien, Transaktionen, Budgets, Dashboard, Startseite), läuft lokal auf http://localhost:8080.
 - Build und alle 9 Tests grün (27.12.2026). Noch nicht im Internet veröffentlicht.
-- Zuletzt: Projekt-Ordnung angelegt, erster Optik-Lauf mit 10 reparierten Fehlern. Branch `chore/projekt-ordnung`, Pull Request noch zu öffnen.
+- Zuletzt: Projekt-Ordnung angelegt, erster Optik-Lauf mit 10 reparierten Fehlern. Branch `chore/projekt-ordnung`, Pull Request #14 offen.
 
 ## Offene Fragen an mich
 - [ ] Hosting: Render, Railway oder etwas anderes? Datenbank vom selben Anbieter oder Supabase-Postgres?
